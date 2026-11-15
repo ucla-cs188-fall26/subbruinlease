@@ -43,7 +43,7 @@ One row per user. `id` matches `auth.users.id` from Supabase Auth.
 | `title`              | text                    |                                                             |
 | `description`        | text                    |                                                             |
 | `neighborhood`       | text                    | one of `NEIGHBORHOODS` in types.ts                          |
-| `location_hint`      | text                    | approximate (cross streets). Never a unit number            |
+| `location_hint`      | text                    | approximate (cross streets), 3–80 chars. Never a unit number |
 | `housing_type`       | enum `apartment`/`house`/`townhouse`/`condo`/`other` |                                |
 | `room_type`          | enum `private`/`shared`/`entire` |                                                    |
 | `furnished`          | boolean                 |                                                             |
@@ -58,7 +58,7 @@ One row per user. `id` matches `auth.users.id` from Supabase Auth.
 | `bathrooms`          | numeric(3,1)            | e.g. 1.5                                                    |
 | `roommates`          | int                     | other people living there during the sublease               |
 | `amenities`          | text[]                  | values from `AMENITIES` in types.ts                         |
-| `house_rules`        | text, null              |                                                             |
+| `house_rules`        | text, null              | at most 1,000 chars                                         |
 | `lease_permission`   | enum `allowed`/`landlord_approved`/`pending` |                                        |
 | `created_at`         | timestamptz             |                                                             |
 | `updated_at`         | timestamptz             |                                                             |
@@ -108,9 +108,9 @@ sender never sees the owner's email address.
 | `listing_id`   | uuid → `listings.id` |                                         |
 | `sender_id`    | uuid → `profiles.id` |                                         |
 | `recipient_id` | uuid → `profiles.id` | the listing owner when it was sent      |
-| `message`      | text                 |                                         |
+| `message`      | text                 | 20–1,000 chars                          |
 | `desired_from` | date, null           |                                         |
-| `desired_to`   | date, null           |                                         |
+| `desired_to`   | date, null           | both dates or neither; to > from        |
 | `status`       | enum `sent`/`read`/`archived` |                                |
 | `created_at`   | timestamptz          |                                         |
 
@@ -155,8 +155,8 @@ fields.
 | `listings`       | anyone can read `published` and `unavailable`. Owners read all of their own. Admins read all | owners insert and update their own. Only admins can set or clear `hidden` (trigger). Admins update any |
 | `listing_images` | same as the parent listing                                   | owner of the parent listing                                  |
 | `favorites`      | own rows only                                                | own rows, only for listings you can see                      |
-| `inquiries`      | sender or recipient                                          | sender inserts on a public listing (`recipient_id` is set to the owner by a trigger). Recipient updates `status` only |
-| `reports`        | admins, and reporters their own                              | signed-in users insert on listings they can see. Admins update `status`/`resolved_by`/`resolved_at` |
+| `inquiries`      | sender or recipient                                          | sender inserts on a published listing they don't own (`recipient_id` is set to the owner by a trigger). Recipient updates `status` only |
+| `reports`        | admins, and reporters their own                              | signed-in users insert on listings they can see and don't own. Admins update `status`/`resolved_by`/`resolved_at` |
 
 Every write needs an active (not suspended) account with a verified email
 (`is_active_user()`). Admin checks use `is_admin()`.
