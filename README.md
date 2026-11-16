@@ -29,6 +29,94 @@ Open http://localhost:3000.
 | `npm run typecheck` | TypeScript, no emit       |
 | `npm test`          | Unit tests (Vitest)       |
 
+## Running the demo with Supabase
+
+The steps above run on fake data with no setup. To run the full app against a real Supabase
+project (real sign-in by email code, photo uploads, data that persists), do this once.
+
+**You need:** Node.js 20.9 or newer, a [Supabase](https://supabase.com) project, and a
+[Resend](https://resend.com) account (for sign-in and message emails).
+
+1. **Install.**
+
+   ```bash
+   git clone <this repo> && cd subbruinlease
+   npm install
+   ```
+
+2. **Fill in `.env.local`.** Copy `.env.example` to `.env.local` and set:
+
+   | Variable | Where to find it |
+   | --- | --- |
+   | `DATA_SOURCE` | `supabase` |
+   | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API |
+   | `SUPABASE_SERVICE_ROLE_KEY` | same page, `service_role` key. Server-only: never share or commit it |
+   | `RESEND_API_KEY` | Resend → API Keys → Create (Sending access) |
+
+3. **Create the database.** This applies everything in `supabase/migrations/` (tables, access
+   rules, the UCLA-only signup check, the photo bucket):
+
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref <your project ref>   # the id in your project's URL
+   npx supabase db push
+   ```
+
+4. **Set up sign-in in the Supabase dashboard** (Authentication section):
+
+   - **Hooks → Before User Created:** turn on, type *Postgres*, function
+     `public.hook_restrict_signup_to_ucla`. Only `@ucla.edu` and `@g.ucla.edu` can sign up.
+   - **Sign In / Providers → Email:** Email OTP length `6`.
+   - **Emails → Templates:** paste `supabase/templates/magic_link.html` into **Magic Link** and
+     `supabase/templates/confirmation.html` into **Confirm signup** (both must contain
+     `{{ .Token }}`, the 6-digit code).
+   - **Emails → SMTP Settings:** turn on custom SMTP. Host `smtp.resend.com`, port `465`,
+     username `resend`, password = a Resend API key (the same one as `RESEND_API_KEY` is fine),
+     sender `onboarding@resend.dev`.
+   - **URL Configuration:** Site URL `http://localhost:3000`.
+
+   With the `onboarding@resend.dev` sender, Resend only delivers to the email address your
+   Resend account uses, so only that person can get sign-in codes. Verify your own domain in
+   Resend (and use it as the sender) to let anyone sign in.
+
+5. **Load the demo listings** (6 fictional posters, 8 live listings with photos, one open
+   report). Safe to run again; `supabase/demo-data-remove.sql` takes it out.
+
+   ```bash
+   npx supabase db query --remote -f supabase/demo-data.sql
+   ```
+
+6. **Start the app and sign in.**
+
+   ```bash
+   npm run dev          # or, for faster pages: npm run build && npm start
+   ```
+
+   Open http://localhost:3000/login, enter your UCLA email, and type in the 6-digit code from
+   the email. Sign in before a demo so you aren't waiting on email live; the session lasts.
+
+7. **Make yourself an admin** (after your first sign-in):
+
+   ```bash
+   npx supabase db query --remote "update public.profiles set role = 'admin' where email = 'you@g.ucla.edu'"
+   ```
+
+### Demo walkthrough
+
+| Step | Where | What to show |
+| --- | --- | --- |
+| Browse | `/` | Search "Landfair", filter by dates, rent, room type; sort by price. Works signed out too |
+| Listing | click a card | Photos, details, approximate location only, poster's public profile |
+| Save | heart on a card or listing | It appears on `/saved` |
+| Post | `/listings/new` | Fill in the form, add photos, publish. Up to 5 open listings |
+| Manage | `/dashboard` | Edit, mark unavailable, reopen, close |
+| Message | "Message the poster" on a listing | Shows under Sent in `/inbox` (demo posters can't receive email) |
+| Report | "Report this listing" on a listing | Goes to the admin queue |
+| Moderate | `/admin` | Hide or restore a listing, dismiss reports, suspend a user |
+
+If sign-in says *"We couldn't send a code right now"*, the terminal running the app prints
+Supabase's reason. "Error sending … email" means the SMTP password in step 4 is wrong.
+
 ## Project structure
 
 ```
