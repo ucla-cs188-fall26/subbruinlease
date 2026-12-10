@@ -64,6 +64,7 @@
   .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; margin: 18px 0 16px; }
   .hero h1 em { font-style: normal; color: #c08218; }
   .hero .lede { font-size: 1.2rem; color: var(--muted); max-width: 640px; }
+  .hero .team { margin-top: 20px; font-weight: 700; color: var(--bruin-dark); }
   .hero .meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; }
   .btn.primary { background: var(--gold); color: var(--ink); }
@@ -77,6 +78,7 @@
   .grid { display: grid; gap: 20px; margin-top: 32px; }
   .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
   .card h3 { margin-bottom: 8px; }
   .card p + p { margin-top: 10px; }
@@ -91,6 +93,8 @@
   .quote p::before { content: "\201C"; color: var(--gold); font-size: 2.4rem; line-height: 0; vertical-align: -0.45em; margin-right: 4px; }
   .quote footer { margin-top: 12px; color: var(--muted); font-size: 15px; }
 
+  .points { margin: 12px 0 0; padding-left: 20px; }
+  .points li + li { margin-top: 6px; }
   table { width: 100%; border-collapse: collapse; font-size: 16px; }
   th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 700; font-size: 14px; }
@@ -143,6 +147,7 @@
     section { padding: 52px 0; }
     nav.top .wrap { gap: 12px; }
     nav.top img { height: 24px; }
+    .pair { grid-template-columns: 1fr; }
     .goal { grid-template-columns: 1fr; }
     .goal .reflects { border-right: 0; border-bottom: 1px solid var(--line); }
     .finding { grid-template-columns: 1fr; }
@@ -171,8 +176,7 @@
     <span class="pill">CS 188 · Fall 2026</span>
     <h1>Short-term housing, <em>Bruin</em> to Bruin.</h1>
     <p class="lede">subBruinLease is a place for UCLA students to post and find subleases for summer, study abroad, internships, and every other time they're away from campus. Only verified UCLA students can post or message.</p>
-    <!-- TODO: team member names -->
-    <p class="todo" style="margin-top:24px;display:inline-block">TODO: team member names</p>
+    <p class="team">By Hana (Chloe) Yoon and Ryan Tran-Vu</p>
     <div class="meta">
       <a class="btn primary" href="#demo">Watch the 2-minute demo</a>
       <a class="btn ghost" href="https://github.com/ucla-cs188-fall26/subbruinlease">Source code on GitHub</a>
@@ -184,9 +188,8 @@
 <section id="problem">
   <div class="wrap">
     <p class="eyebrow">Problem statement</p>
-    <h2>Rooms sit empty while students scramble for a place to stay</h2>
-    <!-- TODO: replace with your team's exact problem statement if it differs -->
-    <p class="statement">UCLA students who leave for a quarter or a summer keep paying rent on an empty room, while students who need a place for a few weeks or months have nowhere trustworthy to look. Today both sides rely on scattered Facebook groups, Reddit threads and group chats where listings get buried, dates rarely line up, and it's hard to tell whether the other person is really a student.</p>
+    <h2>Finding a subleaser is only half the problem</h2>
+    <p class="statement">UCLA students with year-long leases struggle to find summer subleasers due to scattered listings and limited outreach. Even when they find interested renters, mismatched schedules, living preferences, and expectations make finding a suitable match difficult. Additionally, informal agreements and unclear responsibilities further complicate the process, leading to disputes over cleanliness, damages, and fees.</p>
   </div>
 </section>
 
@@ -195,37 +198,68 @@
   <div class="wrap">
     <p class="eyebrow">User research</p>
     <h2>Who we talked to and how</h2>
-    <p class="intro">We spoke with students on both sides of a sublease: people who had left a room behind and people who had searched for a short stay.</p>
+    <p class="intro">We interviewed four upperclassmen who live off campus: two who subleased their apartments and two who searched for housing.</p>
 
-    <div class="grid g2">
-      <div class="card table-card">
-        <table>
-          <thead><tr><th>Participant</th><th>Who they are</th><th>Method</th></tr></thead>
-          <tbody>
-            <!-- TODO: one row per participant (use P1, P2… not real names) -->
-            <tr><td>P1</td><td class="todo">TODO: e.g. 3rd-year, subleased her room while abroad</td><td class="todo">TODO: e.g. 30-min interview</td></tr>
-            <tr><td>P2</td><td class="todo">TODO</td><td class="todo">TODO</td></tr>
-            <tr><td>P3</td><td class="todo">TODO</td><td class="todo">TODO</td></tr>
-            <tr><td>P4</td><td class="todo">TODO</td><td class="todo">TODO</td></tr>
-          </tbody>
-        </table>
+    <div class="card" style="margin-top:32px">
+      <h3>Methods</h3>
+      <p>We recruited friends and mutual friends who are upperclassmen living off campus in apartments. In one-on-one interviews, we asked about their experiences subleasing or finding housing: how they searched, how they found and vetted the other person, what they agreed on, and what went wrong.</p>
+    </div>
+
+    <div class="grid pair">
+      <div class="card">
+        <h3>P1 · 4th year</h3>
+        <p class="muted">Found summer housing in Seattle and subleased their apartment</p>
+        <ul class="points">
+          <li>Finding subleasers with matching dates and preferences was difficult.</li>
+          <li>Relied on informal agreements and assumed renters would keep the place clean.</li>
+          <li>Without before-and-after photos, damage disputes were hard to resolve.</li>
+        </ul>
       </div>
       <div class="card">
-        <h3>Methods</h3>
-        <!-- TODO: describe your methods (interviews, contextual inquiry, survey, etc.) -->
-        <p class="todo">TODO: 2–3 sentences on your methods: how you recruited, what you asked, and how you synthesized it (e.g. affinity diagram).</p>
-        <h3 style="margin-top:20px">What we learned</h3>
-        <!-- TODO: 3 short takeaways -->
-        <p class="todo">TODO: 3 short takeaways</p>
+        <h3>P2 · 4th year</h3>
+        <p class="muted">Subleased their apartment</p>
+        <ul class="points">
+          <li>Used several platforms, but many subleasers had mismatched expectations.</li>
+          <li>Unclear contract terms led to confusion about who cleans what.</li>
+          <li>Without documentation, it was hard to tell who was responsible for damages.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>P3 · 3rd year</h3>
+        <p class="muted">Found housing</p>
+        <ul class="points">
+          <li>Had trouble finding housing that matched their needs.</li>
+          <li>Relied on scattered listings and messaging potential renters.</li>
+          <li>Needed clearer information to compare options.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>P4 · 4th year</h3>
+        <p class="muted">Found housing</p>
+        <ul class="points">
+          <li>Finding suitable housing meant navigating many different options.</li>
+          <li>Rental dates and living preferences shaped their choices.</li>
+          <li>Clearer listing details would have made the search easier.</li>
+        </ul>
       </div>
     </div>
 
     <h3 style="margin-top:44px">In their words</h3>
     <div class="grid g3">
-      <!-- TODO: paste REAL quotes from your interview notes or recordings -->
-      <blockquote class="card quote"><p class="todo">TODO: real participant quote</p><footer>P1, <span class="todo">TODO: role</span></footer></blockquote>
-      <blockquote class="card quote"><p class="todo">TODO: real participant quote</p><footer>P2, <span class="todo">TODO: role</span></footer></blockquote>
-      <blockquote class="card quote"><p class="todo">TODO: real participant quote</p><footer>P3, <span class="todo">TODO: role</span></footer></blockquote>
+      <blockquote class="card quote"><p>It's not very easy to find subleasers, so you can't be picky.</p><footer>A student who subleased their apartment</footer></blockquote>
+      <blockquote class="card quote"><p>We assumed it was common sense to leave the property in the same condition you found it in.</p><footer>A student who subleased their apartment</footer></blockquote>
+      <blockquote class="card quote"><p>They kept asking for proof that it wasn't broken beforehand.</p><footer>A student who subleased their apartment</footer></blockquote>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>What we learned</h3>
+        <p>Finding a subleaser is only one part of the challenge. Students also struggled with mismatched rental dates, unclear agreements, and expectations about cleanliness. Without proper documentation, it was hard to resolve disputes over damages and responsibilities. Trust, communication, and accountability matter throughout the subleasing process.</p>
+      </div>
+      <div class="card">
+        <h3>How it changed our focus</h3>
+        <p>At first, we focused on making it easier for UCLA students to find subleasers in one place. Our interviews showed that many problems happen <em>after</em> finding a renter: unclear agreements, cleanliness issues, and conflicts. So we shifted from just finding subleasers to making the whole process easier, with better communication, clear expectations, and accountability.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -236,7 +270,7 @@
     <p class="eyebrow">Sketches &amp; storyboards</p>
     <h2>From paper to plan</h2>
     <p class="intro">Early sketches explored how a student would search by dates and how a poster would describe their place. Storyboards walked through the two core scenarios: finding a summer room and posting one.</p>
-    <div class="grid g2">
+    <div class="grid pair">
       <!-- TODO: put scans in site/assets/sketches/ and swap each placeholder for:
            <figure><img src="assets/sketches/FILE.jpg" alt="DESCRIBE IT"><figcaption>CAPTION</figcaption></figure> -->
       <figure><div class="todo box">TODO: sketch scan 1</div><figcaption>Sketch 1</figcaption></figure>
@@ -255,7 +289,7 @@
     <div class="grid g2">
       <!-- TODO: name each prototype, add its image, and mark the one you chose with class="card chosen" and the blue badge -->
       <div class="card chosen">
-        <div class="proto-head"><h3 class="todo" style="padding:4px 10px">TODO: Prototype A name</h3><span class="badge blue">Chosen</span></div>
+        <div class="proto-head"><h3>subBruinLease</h3><span class="badge blue">Chosen</span></div>
         <div class="todo box">TODO: Prototype A image</div>
         <p class="todo" style="margin-top:14px">TODO: one sentence on what this prototype tried</p>
       </div>
@@ -278,7 +312,6 @@
   <div class="wrap">
     <p class="eyebrow">Design goals</p>
     <h2>What we aimed for, and where we fall short</h2>
-    <!-- TODO: check these four match the design goals your team wrote earlier in the quarter -->
     <div class="stack">
 
       <article class="card goal">
@@ -293,54 +326,54 @@
         </div>
         <div class="short">
           <p class="label">Where it falls short</p>
-          <p>A UCLA email proves someone <em>was</em> a student, not that they still are or that they're allowed to sublet the room. A "landlord approved" label is self-reported, and we have no ratings or history to show whether a poster is reliable.</p>
+          <p>A UCLA email proves someone <em>was</em> a student, not that they still are or that they'll be a good tenant. There are no ratings or past-sublease history to show whether someone is reliable.</p>
         </div>
       </article>
 
       <article class="card goal">
-        <div class="goal-title"><span class="num">2</span><h3>Fit first: show places that work for your dates</h3></div>
+        <div class="goal-title"><span class="num">2</span><h3>Match on dates and living preferences</h3></div>
         <div class="reflects">
           <p class="label">How the system reflects it</p>
           <ul>
             <li>Search only shows listings available for your whole stay, with a week of slack for "flexible dates."</li>
-            <li>Filters for rent, room type, neighborhood and furnished live in the URL, so a search can be shared with a friend.</li>
+            <li>Filters for rent, room type, neighborhood and furnished narrow the list to places that fit.</li>
+            <li>Every listing shows roommates, amenities like pets allowed or parking, and house rules like quiet hours.</li>
           </ul>
         </div>
         <div class="short">
           <p class="label">Where it falls short</p>
-          <p>There's no map or commute time to campus, which testers care about when comparing Palms with Westwood. A stay that's only a few days off a listing's dates disappears instead of showing as a near match.</p>
+          <p>You can't filter by living preferences like pets, quiet hours or cleanliness; you have to read each listing. There's also no map, and in testing a participant wasn't sure where the apartments actually were.</p>
         </div>
       </article>
 
       <article class="card goal">
-        <div class="goal-title"><span class="num">3</span><h3>Posting should take minutes, not an evening</h3></div>
+        <div class="goal-title"><span class="num">3</span><h3>Clear expectations before anyone moves in</h3></div>
         <div class="reflects">
           <p class="label">How the system reflects it</p>
           <ul>
-            <li>A five-part form with save-as-draft, so you can finish later.</li>
-            <li>Phone photos upload straight away and are shrunk for you.</li>
-            <li>Pause a listing once you're talking to someone, then reopen or close it from My Listings.</li>
+            <li>Every listing states the rent, deposit, whether utilities are included (or an estimate), and the exact move-in and move-out dates.</li>
+            <li>Posters write their house rules, and say whether the landlord allows subleasing: allowed, landlord approved, or pending.</li>
           </ul>
         </div>
         <div class="short">
           <p class="label">Where it falls short</p>
-          <p>The form is still long on a phone, and the sublease permission step asks a question many students can't answer yet. Usability testing also showed "Mark unavailable" and "Close" are easy to confuse (see below).</p>
+          <p>This is where we fall shortest of our research. There's no shared agreement to sign, no checklist for cleaning or damages, and no place for before-and-after photos, which were exactly what our interviewees needed to settle disputes. A move-in/move-out photo log and a simple agreement template would be our next step.</p>
         </div>
       </article>
 
       <article class="card goal">
-        <div class="goal-title"><span class="num">4</span><h3>Reach out without giving up your privacy</h3></div>
+        <div class="goal-title"><span class="num">4</span><h3>Easy, private communication</h3></div>
         <div class="reflects">
           <p class="label">How the system reflects it</p>
           <ul>
-            <li>Messages are emailed to the poster without showing their address. They reply from their own email when they're ready.</li>
-            <li>Uploaded photos have location data stripped, and listings show a nearby street, not the exact address.</li>
+            <li>Students message a poster right from the listing, and the message is emailed without showing the poster's address.</li>
             <li>A starter-message button helps people who don't know what to write to a stranger.</li>
+            <li>An inbox keeps every message sent and received in one place.</li>
           </ul>
         </div>
         <div class="short">
           <p class="label">Where it falls short</p>
-          <p>Once the poster replies, the conversation moves to email, so it leaves the site and the poster's address is shared. An in-app chat would keep both sides private for longer.</p>
+          <p>Once the poster replies, the conversation moves to email, so it leaves the site and nothing the two agree on is recorded. In-app chat would keep the conversation, and any agreement, in one place.</p>
         </div>
       </article>
 
@@ -375,22 +408,25 @@
   <div class="wrap">
     <p class="eyebrow">Usability testing</p>
     <h2>What we saw, and what we'd change next</h2>
-    <p class="intro">We ran two cognitive walkthroughs with UCLA students. One looked for a summer room under $1,300 and messaged the poster; the other posted their room and then took it down after finding a subletter.</p>
+    <p class="intro">We ran two cognitive walkthroughs with UCLA students. One looked for a summer room under $1,300 and messaged the poster; the other posted their room and then took it down after finding a subletter. Both participants finished their tasks without much trouble. These were the moments where they hesitated.</p>
 
-    <!-- TODO: check each finding matches what your participants actually did in the recordings -->
     <h3 style="margin-top:36px">Walkthrough 1: finding a place</h3>
     <div class="stack">
       <div class="card finding"><div class="n">1</div><div>
-        <p>The participant paused at the date filter, unsure whether to enter the dates they wanted to stay or the dates of a whole lease, and tried a few combinations before trusting the results.</p>
+        <p>The participant paused at the search filters because they weren't sure whether to enter the dates they wanted to stay or the dates of the whole lease.</p>
         <p class="change"><b>Next:</b> relabel the filter "When do you need a place?" and make the "available for your whole stay" hint more prominent.</p>
       </div></div>
       <div class="card finding"><div class="n">2</div><div>
-        <p>Tapping the bookmark sent them to a sign-in page, and they briefly thought they'd clicked the wrong thing and lost their place.</p>
-        <p class="change"><b>Next:</b> say why on the sign-in page ("Sign in to save this listing") and show which listing they'll return to.</p>
+        <p>They were unsure at first how to use the calendar to select dates.</p>
+        <p class="change"><b>Next:</b> replace the two separate date boxes with one calendar where you tap your move-in day and then your move-out day.</p>
       </div></div>
       <div class="card finding"><div class="n">3</div><div>
-        <p>Facing an empty message box, they didn't know what to write to a stranger until they noticed the sparkle button, which they hadn't recognized as a starter-message helper.</p>
-        <p class="change"><b>Next:</b> label the button "Write it for me" instead of using an icon on its own.</p>
+        <p>They weren't sure whether to set the max rent to the most they'd pay or to start low and raise it bit by bit.</p>
+        <p class="change"><b>Next:</b> label the slider "The most you'd pay per month" and show how many places match as you drag it.</p>
+      </div></div>
+      <div class="card finding"><div class="n">4</div><div>
+        <p>They were confused about where the apartments were actually located.</p>
+        <p class="change"><b>Next:</b> add a map to the listing page and show distance to campus on each card.</p>
       </div></div>
     </div>
 
@@ -401,18 +437,18 @@
         <p class="change"><b>Next:</b> add a one-line explanation under each option and a link on how to ask your landlord.</p>
       </div></div>
       <div class="card finding"><div class="n">2</div><div>
-        <p>They only learned a photo was required when publishing failed, and had to stop and find a picture of their room.</p>
+        <p>When they tried to publish without adding a photo, they were stopped, and only then realized a photo was required.</p>
         <p class="change"><b>Next:</b> say "at least one photo" at the start of the form, before people begin filling it in.</p>
       </div></div>
       <div class="card finding"><div class="n">3</div><div>
-        <p>In My Listings they hovered between "Mark unavailable" and "Close," worried that Close would delete the listing for good.</p>
+        <p>In My Listings, they hesitated between "Mark unavailable" and "Close" because both seemed to mean "I found someone," and they worried that Close would delete the listing for good.</p>
         <p class="change"><b>Next:</b> rename Close to "Close for good" and add a short line under each button: "Pause new messages; you can reopen it" versus "Ends the listing; it can't be reopened."</p>
       </div></div>
     </div>
 
     <div class="card" style="margin-top:32px">
       <h3>Did we expect these?</h3>
-      <p>We partly expected the My Listings confusion, since we'd debated the wording ourselves, but not how much the fear of losing a listing would slow people down. The date filter surprised us: it felt obvious after we built it, and it took watching someone new to show that "available from/to" can mean two different things.</p>
+      <p>We partly expected the My Listings confusion, since we'd debated the wording ourselves, but not how much the fear of losing a listing would slow people down. The date filter surprised us: it felt obvious after we built it, and it took watching someone new to show that "available from/to" can mean two different things. The question about location matched what we'd already listed as a gap: without a map, it's hard to picture where a place really is.</p>
     </div>
   </div>
 </section>
