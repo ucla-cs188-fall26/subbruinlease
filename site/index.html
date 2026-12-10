@@ -104,6 +104,11 @@
   figure { margin: 0; }
   figure img { border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
   figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+  .panels figure { display: flex; flex-direction: column; }
+  .panels img { width: 100%; aspect-ratio: 3 / 5; object-fit: contain; background: #dde2ea; box-shadow: var(--shadow); }
+  .panels .todo.box { aspect-ratio: 3 / 5; min-height: 0; }
+  .panels figcaption b { color: var(--bruin-dark); }
   .chosen { position: relative; outline: 3px solid var(--bruin); outline-offset: 4px; }
   .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
   .badge.blue { background: var(--bruin); color: #fff; }
@@ -148,6 +153,7 @@
     nav.top .wrap { gap: 12px; }
     nav.top img { height: 24px; }
     .pair { grid-template-columns: 1fr; }
+    .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .goal { grid-template-columns: 1fr; }
     .goal .reflects { border-right: 0; border-bottom: 1px solid var(--line); }
     .finding { grid-template-columns: 1fr; }
@@ -162,7 +168,7 @@
     <ul>
       <li><a href="#problem">Problem</a></li>
       <li><a href="#research">Research</a></li>
-      <li><a href="#sketches">Sketches</a></li>
+      <li><a href="#sketches">Storyboard</a></li>
       <li><a href="#prototypes">Prototypes</a></li>
       <li><a href="#goals">Design goals</a></li>
       <li><a href="#demo">Demo</a></li>
@@ -267,18 +273,20 @@
 <!-- ============================== SKETCHES ============================== -->
 <section id="sketches">
   <div class="wrap">
-    <p class="eyebrow">Sketches &amp; storyboards</p>
+    <p class="eyebrow">Storyboard</p>
     <h2>From paper to plan</h2>
-    <p class="intro">Early sketches explored how a student would search by dates and how a poster would describe their place. Storyboards walked through the two core scenarios: finding a summer room and posting one.</p>
-    <div class="grid pair">
-      <!-- TODO: put scans in site/assets/sketches/ and swap each placeholder for:
-           <figure><img src="assets/sketches/FILE.jpg" alt="DESCRIBE IT"><figcaption>CAPTION</figcaption></figure> -->
-      <figure><div class="todo box">TODO: sketch scan 1</div><figcaption>Sketch 1</figcaption></figure>
-      <figure><div class="todo box">TODO: sketch scan 2</div><figcaption>Sketch 2</figcaption></figure>
-      <figure><div class="todo box">TODO: storyboard 1 (finding a place)</div><figcaption>Storyboard: finding a summer room</figcaption></figure>
-      <figure><div class="todo box">TODO: storyboard 2 (posting a place)</div><figcaption>Storyboard: posting your room</figcaption></figure>
-    </div>
-  </div>
+    <p class="intro">Our storyboard follows a 4th-year who subleased to roommates for the summer, from finding a subleaser to a dispute nobody could settle. It shows the main thing our research taught us: what's obvious to one person may not be obvious to another.</p>
+
+    <h3 style="margin-top:36px">Storyboard: when an informal sublease goes wrong</h3>
+    <div class="panels">
+      <figure><img src="assets/storyboard/panel-1.jpg" alt="Panel 1, Summer plans: an excited stick figure with a suitcase, a June calendar and a dollar sign" loading="lazy"><figcaption><b>1. Summer plans.</b> Leaving for the summer, but the rent is still due.</figcaption></figure>
+      <figure><img src="assets/storyboard/panel-2.jpg" alt="Panel 2, Finding subleasers: a phone full of messages and two calendars, 'my dates' and 'their dates', with a red X between them" loading="lazy"><figcaption><b>2. Finding subleasers.</b> Lots of messages, but the dates don't line up.</figcaption></figure>
+      <figure><img src="assets/storyboard/panel-3.jpg" alt="Panel 3, The agreement: a contract being signed with a pen" loading="lazy"><figcaption><b>3. The agreement.</b> A quick contract gets signed.</figcaption></figure>
+      <figure><img src="assets/storyboard/panel-4.jpg" alt="Panel 4, Warning signs: a stick figure looking at a phone that says 'Messy kitchen!' next to a dirty plate" loading="lazy"><figcaption><b>4. Warning signs.</b> A text from a roommate: "Messy kitchen!"</figcaption></figure>
+      <figure><img src="assets/storyboard/panel-5.jpg" alt="Panel 5, The mess: a stressed stick figure next to a counter of dirty dishes, flies and a stain on the floor" loading="lazy"><figcaption><b>5. The mess.</b> Coming home to dirty dishes, flies and a stain.</figcaption></figure>
+      <figure><img src="assets/storyboard/panel-6.jpg" alt="Panel 6, The dispute: speech bubbles saying 'Not me?', 'Proof?' and 'Fee?' next to an empty picture frame with a question mark" loading="lazy"><figcaption><b>6. The dispute.</b> "Not me?" "Proof?" "Fee?" With no photos, nobody can show what happened.</figcaption></figure>
+      <figure><img src="assets/storyboard/panel-7.jpg" alt="Panel 7, Lessons learned: a checklist with photos, rules and contract all ticked" loading="lazy"><figcaption><b>7. Lessons learned.</b> A checklist for next time: photos, rules, contract.</figcaption></figure>
+    </div>  </div>
 </section>
 
 <!-- ============================== PROTOTYPES ============================== -->
@@ -286,23 +294,22 @@
   <div class="wrap">
     <p class="eyebrow">Parallel prototypes</p>
     <h2>Two directions, side by side</h2>
-    <div class="grid g2">
-      <!-- TODO: name each prototype, add its image, and mark the one you chose with class="card chosen" and the blue badge -->
+    <div class="grid pair">
       <div class="card chosen">
-        <div class="proto-head"><h3>subBruinLease</h3><span class="badge blue">Chosen</span></div>
-        <div class="todo box">TODO: Prototype A image</div>
-        <p class="todo" style="margin-top:14px">TODO: one sentence on what this prototype tried</p>
+        <div class="proto-head"><h3>A · subBruinLease</h3><span class="badge blue">Chosen</span></div>
+        <img src="assets/prototypes/subbruinlease.jpg" alt="subBruinLease homepage: a 'Find your next Bruin home' headline, a filters sidebar with move-in and move-out dates, max rent and room type, and photo cards for three listings" loading="lazy" style="border-radius:12px;border:1px solid var(--line)">
+        <p style="margin-top:14px"><b>Filters first.</b> Students narrow by dates, rent and room type, then compare big photo cards with the price, dates and roommates up front.</p>
       </div>
       <div class="card">
-        <div class="proto-head"><h3 class="todo" style="padding:4px 10px">TODO: Prototype B name</h3><span class="badge grey">Not chosen</span></div>
-        <div class="todo box">TODO: Prototype B image</div>
-        <p class="todo" style="margin-top:14px">TODO: one sentence on what this prototype tried</p>
+        <div class="proto-head"><h3>B · BruinSwap</h3><span class="badge grey">Not chosen</span></div>
+        <img src="assets/prototypes/bruinswap.jpg" alt="BruinSwap homepage: a list of compact listing rows with walk times to campus on the left, and a map of Westwood with price pins on the right" loading="lazy" style="border-radius:12px;border:1px solid var(--line)">
+        <p style="margin-top:14px"><b>Map first.</b> Listings are pinned on a map around campus, with a compact list beside it showing the walk time to UCLA.</p>
       </div>
     </div>
     <div class="card" style="margin-top:20px">
       <h3>What we chose and why</h3>
-      <!-- TODO: explain the choice, citing what testers did or said -->
-      <p class="todo">TODO: what you chose, what you carried over from the other prototype, and why (cite what testers did or said).</p>
+      <p>We went with subBruinLease because whether a sublease works comes down to dates and price first. In our interviews, mismatched dates came up again and again, so we put date and rent filters front and center. BruinSwap made location easy to see, but it squeezed dates into a single search box and its small rows made places hard to compare.</p>
+      <p style="margin-top:10px">BruinSwap's strength, showing where a place is, is something we want to bring over. Our usability test backed it up: a participant wasn't sure where the apartments were. So a map and walk time to campus are next on our list.</p>
     </div>
   </div>
 </section>
@@ -386,12 +393,21 @@
   <div class="wrap">
     <p class="eyebrow">Demo</p>
     <h2>The core scenario in two minutes</h2>
-    <p class="intro">A student needs a private room for summer research, finds two places that fit their dates and budget, saves one, and messages the poster.</p>
-    <div class="video">
-      <!-- TODO: upload the video to YouTube (Unlisted is fine), then replace the div below with:
-           <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="subBruinLease demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
-      <div class="todo box">TODO: embed the 2-minute demo video</div>
+    <p class="intro">The video has no narration. It follows our two core scenarios, one after the other:</p>
+    <div class="grid pair" style="margin-top:20px">
+      <div class="card finding"><div class="n">1</div><div>
+        <h3>Looking for a sublease</h3>
+        <p class="muted" style="margin-top:6px">A student searches the listings for a place that fits their dates and budget, and opens one to see the details.</p>
+      </div></div>
+      <div class="card finding"><div class="n">2</div><div>
+        <h3>Posting a sublease</h3>
+        <p class="muted" style="margin-top:6px">A student who's leaving for the summer fills in the posting form and publishes their place for other Bruins to find.</p>
+      </div></div>
     </div>
+    <div class="video">
+      <iframe src="https://drive.google.com/file/d/1DFZBPG8g-I7ECZsJpUiNZhvB9xsY27d1/preview" title="subBruinLease demo video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="muted" style="margin-top:10px;font-size:15px">Video not loading? <a href="https://drive.google.com/file/d/1DFZBPG8g-I7ECZsJpUiNZhvB9xsY27d1/view">Watch it on Google Drive</a>.</p>
 
     <h3 style="margin-top:48px">The final system</h3>
     <div class="grid pair">
