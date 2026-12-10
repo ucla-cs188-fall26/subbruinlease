@@ -79,6 +79,8 @@
   .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 960px) { .trio { grid-template-columns: 1fr; } }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
   .card h3 { margin-bottom: 8px; }
   .card p + p { margin-top: 10px; }
@@ -293,23 +295,33 @@
 <section id="prototypes">
   <div class="wrap">
     <p class="eyebrow">Parallel prototypes</p>
-    <h2>Two directions, side by side</h2>
-    <div class="grid pair">
+    <h2>Three directions, side by side</h2>
+    <p class="intro">Our question: how can we help UCLA students quickly find and compare subleases that fit what they need? Each prototype tests a different assumption about how students search.</p>
+    <div class="grid trio">
       <div class="card chosen">
         <div class="proto-head"><h3>A · subBruinLease</h3><span class="badge blue">Chosen</span></div>
         <img src="assets/prototypes/subbruinlease.jpg" alt="subBruinLease homepage: a 'Find your next Bruin home' headline, a filters sidebar with move-in and move-out dates, max rent and room type, and photo cards for three listings" loading="lazy" style="border-radius:12px;border:1px solid var(--line)">
         <p style="margin-top:14px"><b>Filters first.</b> Students narrow by dates, rent and room type, then compare big photo cards with the price, dates and roommates up front.</p>
+        <p class="muted"><b>Assumes:</b> students already know what they need.</p>
       </div>
       <div class="card">
         <div class="proto-head"><h3>B · BruinSwap</h3><span class="badge grey">Not chosen</span></div>
         <img src="assets/prototypes/bruinswap.jpg" alt="BruinSwap homepage: a list of compact listing rows with walk times to campus on the left, and a map of Westwood with price pins on the right" loading="lazy" style="border-radius:12px;border:1px solid var(--line)">
         <p style="margin-top:14px"><b>Map first.</b> Listings are pinned on a map around campus, with a compact list beside it showing the walk time to UCLA.</p>
+        <p class="muted"><b>Assumes:</b> location matters most.</p>
+      </div>
+      <div class="card">
+        <div class="proto-head"><h3>C · BruinMatch</h3><span class="badge grey">Not chosen</span></div>
+        <img src="assets/prototypes/bruinmatch.jpg" alt="BruinMatch: step 1 of 3, 'When do you need a place?', with move-in June 20, 2027 and move-out August 31, 2027, a 'flexible by about a week' checkbox and a Continue button. Budget and room type are the next steps" loading="lazy" style="border-radius:12px;border:1px solid var(--line)">
+        <p style="margin-top:14px"><b>Guided search.</b> Before showing any listings, it asks three questions one at a time: when you need a place, your monthly budget, and what kind of room you want. Then it shows the places that match.</p>
+        <p class="muted"><b>Assumes:</b> students do better with guidance before they browse.</p>
       </div>
     </div>
     <div class="card" style="margin-top:20px">
       <h3>What we chose and why</h3>
-      <p>We went with subBruinLease because whether a sublease works comes down to dates and price first. In our interviews, mismatched dates came up again and again, so we put date and rent filters front and center. BruinSwap made location easy to see, but it squeezed dates into a single search box and its small rows made places hard to compare.</p>
+      <p>We went with subBruinLease because whether a sublease works comes down to dates and price first. In our interviews, mismatched dates came up again and again, so we put date and rent filters front and center. BruinSwap made location easy to see, but it squeezed dates into a single search box and its small rows made places hard to compare. BruinMatch made the dates impossible to miss, but it puts three screens between a student and any listing, and changing one answer means going back through the steps.</p>
       <p style="margin-top:10px">BruinSwap's strength, showing where a place is, is something we want to bring over. Our usability test backed it up: a participant wasn't sure where the apartments were. So a map and walk time to campus are next on our list.</p>
+      <p style="margin-top:10px">BruinMatch's way of asking about dates is worth borrowing too. In our walkthrough, a participant wasn't sure whether the date filters meant their own stay or the whole lease. BruinMatch asks "When do you need a place?" and says it only shows places free for your whole stay, which is the wording we plan to use for our filter.</p>
     </div>
   </div>
 </section>

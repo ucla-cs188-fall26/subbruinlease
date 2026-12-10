@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import type { ID } from "@/lib/types";
 
 /**
@@ -33,7 +34,7 @@ export function encodeSession(userId: ID, expiresAt: number) {
 }
 
 /** Returns the user id if the cookie is authentic and unexpired, otherwise null. */
-export function decodeSession(value: string | undefined, now = Date.now()): ID | null {
+export function decodeSession(value: string | undefined, now?: number): ID | null {
   if (!value) return null;
   const lastDot = value.lastIndexOf(".");
   if (lastDot < 0) return null;
@@ -47,7 +48,7 @@ export function decodeSession(value: string | undefined, now = Date.now()): ID |
   const sep = payload.lastIndexOf(".");
   const userId = payload.slice(0, sep);
   const expiresAt = Number(payload.slice(sep + 1));
-  if (!userId || !Number.isFinite(expiresAt) || expiresAt < now) return null;
+  if (!userId || !Number.isFinite(expiresAt) || expiresAt < (now ?? Date.now())) return null;
   return userId;
 }
 
@@ -63,6 +64,8 @@ export async function createSession(userId: ID) {
 }
 
 export async function readSessionUserId(): Promise<ID | null> {
+  // The expiry check reads the clock, which Next.js only allows at request time.
+  await connection();
   return decodeSession((await cookies()).get(SESSION_COOKIE)?.value);
 }
 
