@@ -3,6 +3,50 @@
 Short-term housing, Bruin to Bruin. A place for UCLA students to post and find subleases for
 summer, study abroad, internships, and other times they're away.
 
+## Quick Start — CS 188 Final Project
+
+The application can be run locally using mock data without configuring external services or
+database credentials.
+
+**Prerequisite:** Node.js 20.9 or newer and npm.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ucla-cs188-fall26/subbruinlease.git
+   cd subbruinlease
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open http://localhost:3000 in your browser.
+
+5. Navigate to the login page and select **Demo Bruin** to access the application as a student.
+
+### Core Features to Test
+
+**Finding a sublease:** Browse listings, apply search filters, view listing details, save a
+listing, and send a message to the poster.
+
+**Posting a sublease:** Create a listing, upload photos, publish the listing, and manage its
+availability through My Listings.
+
+### Demo Mode
+
+The application uses mock data by default. Changes are stored in memory and reset when the
+development server restarts. No Supabase or Resend credentials are required for the local
+demonstration.
+
 ## Stack
 
 - [Next.js](https://nextjs.org) 16 (App Router, Cache Components) + React 19 + TypeScript
