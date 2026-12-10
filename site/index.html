@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>subBruinLease</title>
+<meta name="description" content="subBruinLease: short-term subleases for UCLA students, by UCLA students. CS 188 project.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fcf9f2;
+    --cream-dark: #f5efe2;
+    --card: #ffffff;
+    --bruin: #3166ab;
+    --bruin-dark: #21436f;
+    --bruin-soft: #eef3fa;
+    --gold: #f5ba3b;
+    --gold-soft: #fef8ea;
+    --gold-text: #8a5a0a;
+    --ink: #1f2a3a;
+    --muted: #5f6b7c;
+    --line: #e7e1d4;
+    --todo: #b4471f;
+    --todo-soft: #fff1ea;
+    --shadow: 0 1px 2px rgb(31 42 58 / 0.04), 0 4px 16px rgb(31 42 58 / 0.06);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 17px/1.6 Nunito, ui-sans-serif, system-ui, sans-serif;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--bruin); }
+  h1, h2, h3 { font-family: Fredoka, ui-rounded, system-ui, sans-serif; color: var(--bruin-dark); line-height: 1.2; margin: 0; }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 600; }
+  h3 { font-size: 1.2rem; font-weight: 600; }
+  p { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgb(252 249 242 / 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  nav.top img { height: 30px; width: auto; }
+  nav.top ul { display: flex; gap: 4px; list-style: none; margin: 0 0 0 auto; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  nav.top ul::-webkit-scrollbar { display: none; }
+  nav.top a { display: block; padding: 6px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  nav.top a:hover { background: var(--bruin-soft); color: var(--bruin); }
+
+  /* Hero */
+  header.hero { padding: 72px 0 56px; background: radial-gradient(ellipse at 90% 0%, var(--gold-soft), transparent 55%); }
+  .pill { display: inline-flex; gap: 6px; align-items: center; padding: 3px 12px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold-soft); color: var(--gold-text); font-size: 14px; font-weight: 700; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; margin: 18px 0 16px; }
+  .hero h1 em { font-style: normal; color: #c08218; }
+  .hero .lede { font-size: 1.2rem; color: var(--muted); max-width: 640px; }
+  .hero .meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .btn.primary { background: var(--gold); color: var(--ink); }
+  .btn.ghost { border: 2px solid var(--bruin-soft); color: var(--bruin); background: var(--card); }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  section:nth-of-type(even) { background: var(--cream-dark); }
+  .eyebrow { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 8px; }
+  .intro { max-width: 720px; color: var(--muted); margin-top: 12px; font-size: 1.08rem; }
+  .grid { display: grid; gap: 20px; margin-top: 32px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .card h3 { margin-bottom: 8px; }
+  .card p + p { margin-top: 10px; }
+  .muted { color: var(--muted); }
+
+  /* Problem statement */
+  .statement { margin-top: 24px; font-family: Fredoka, ui-rounded, sans-serif; font-weight: 500; font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.45; color: var(--ink); max-width: 880px; border-left: 6px solid var(--gold); padding-left: 24px; }
+
+  /* Quotes */
+  blockquote { margin: 0; }
+  .quote p { font-family: Fredoka, ui-rounded, sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--ink); }
+  .quote p::before { content: "\201C"; color: var(--gold); font-size: 2.4rem; line-height: 0; vertical-align: -0.45em; margin-right: 4px; }
+  .quote footer { margin-top: 12px; color: var(--muted); font-size: 15px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 700; font-size: 14px; }
+  .table-card { padding: 8px 10px; overflow-x: auto; }
+
+  /* Media */
+  figure { margin: 0; }
+  figure img { border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .chosen { position: relative; outline: 3px solid var(--bruin); outline-offset: 4px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .badge.blue { background: var(--bruin); color: #fff; }
+  .badge.grey { background: var(--line); color: var(--muted); }
+  .proto-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+
+  /* Design goals */
+  .goal { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; overflow: hidden; }
+  .goal > div { padding: 24px; }
+  .goal .reflects { border-right: 1px solid var(--line); }
+  .goal .short { background: var(--gold-soft); }
+  .goal .label { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .goal .reflects .label { color: var(--bruin); }
+  .goal .short .label { color: var(--gold-text); }
+  .goal-title { grid-column: 1 / -1; padding: 20px 24px !important; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: baseline; }
+  .goal-title .num { font-family: Fredoka, sans-serif; font-weight: 700; color: var(--gold); font-size: 1.6rem; }
+  .goal ul { margin: 0; padding-left: 20px; }
+  .goal li + li { margin-top: 6px; }
+  .stack { display: grid; gap: 20px; margin-top: 32px; }
+
+  /* Video */
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--ink); box-shadow: var(--shadow); margin-top: 32px; }
+  .video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Findings */
+  .finding { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+  .finding .n { width: 44px; height: 44px; border-radius: 50%; background: var(--bruin-soft); color: var(--bruin); font-family: Fredoka, sans-serif; font-weight: 700; display: grid; place-items: center; font-size: 1.1rem; }
+  .finding .change { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--bruin-soft); font-size: 16px; }
+  .finding .change b { color: var(--bruin); }
+
+  /* Placeholders: things the team still has to add. Search the file for "TODO". */
+  .todo { border: 2px dashed var(--todo); background: var(--todo-soft); color: var(--todo); border-radius: 14px; padding: 18px; font-weight: 700; font-size: 15px; }
+  .todo.box { min-height: 200px; display: grid; place-items: center; text-align: center; }
+  .video .todo { position: absolute; inset: 0; border-radius: 0; min-height: 0; display: grid; place-items: center; text-align: center; }
+
+  footer.site { padding: 40px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    section { padding: 52px 0; }
+    nav.top .wrap { gap: 12px; }
+    nav.top img { height: 24px; }
+    .goal { grid-template-columns: 1fr; }
+    .goal .reflects { border-right: 0; border-bottom: 1px solid var(--line); }
+    .finding { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a href="#top" style="padding:0"><img src="assets/logo.png" alt="subBruinLease"></a>
+    <ul>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#sketches">Sketches</a></li>
+      <li><a href="#prototypes">Prototypes</a></li>
+      <li><a href="#goals">Design goals</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#testing">Testing</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="pill">CS 188 · Fall 2026</span>
+    <h1>Short-term housing, <em>Bruin</em> to Bruin.</h1>
+    <p class="lede">subBruinLease is a place for UCLA students to post and find subleases for summer, study abroad, internships, and every other time they're away from campus. Only verified UCLA students can post or message.</p>
+    <!-- TODO: team member names -->
+    <p class="todo" style="margin-top:24px;display:inline-block">TODO: team member names</p>
+    <div class="meta">
+      <a class="btn primary" href="#demo">Watch the 2-minute demo</a>
+      <a class="btn ghost" href="https://github.com/ucla-cs188-fall26/subbruinlease">Source code on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== PROBLEM ============================== -->
+<section id="problem">
+  <div class="wrap">
+    <p class="eyebrow">Problem statement</p>
+    <h2>Rooms sit empty while students scramble for a place to stay</h2>
+    <!-- TODO: replace with your team's exact problem statement if it differs -->
+    <p class="statement">UCLA students who leave for a quarter or a summer keep paying rent on an empty room, while students who need a place for a few weeks or months have nowhere trustworthy to look. Today both sides rely on scattered Facebook groups, Reddit threads and group chats where listings get buried, dates rarely line up, and it's hard to tell whether the other person is really a student.</p>
+  </div>
+</section>
+
+<!-- ============================== RESEARCH ============================== -->
+<section id="research">
+  <div class="wrap">
+    <p class="eyebrow">User research</p>
+    <h2>Who we talked to and how</h2>
+    <p class="intro">We spoke with students on both sides of a sublease: people who had left a room behind and people who had searched for a short stay.</p>
+
+    <div class="grid g2">
+      <div class="card table-card">
+        <table>
+          <thead><tr><th>Participant</th><th>Who they are</th><th>Method</th></tr></thead>
+          <tbody>
+            <!-- TODO: one row per participant (use P1, P2… not real names) -->
+            <tr><td>P1</td><td class="todo">TODO: e.g. 3rd-year, subleased her room while abroad</td><td class="todo">TODO: e.g. 30-min interview</td></tr>
+            <tr><td>P2</td><td class="todo">TODO</td><td class="todo">TODO</td></tr>
+            <tr><td>P3</td><td class="todo">TODO</td><td class="todo">TODO</td></tr>
+            <tr><td>P4</td><td class="todo">TODO</td><td class="todo">TODO</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Methods</h3>
+        <!-- TODO: describe your methods (interviews, contextual inquiry, survey, etc.) -->
+        <p class="todo">TODO: 2–3 sentences on your methods: how you recruited, what you asked, and how you synthesized it (e.g. affinity diagram).</p>
+        <h3 style="margin-top:20px">What we learned</h3>
+        <!-- TODO: 3 short takeaways -->
+        <p class="todo">TODO: 3 short takeaways</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">In their words</h3>
+    <div class="grid g3">
+      <!-- TODO: paste REAL quotes from your interview notes or recordings -->
+      <blockquote class="card quote"><p class="todo">TODO: real participant quote</p><footer>P1, <span class="todo">TODO: role</span></footer></blockquote>
+      <blockquote class="card quote"><p class="todo">TODO: real participant quote</p><footer>P2, <span class="todo">TODO: role</span></footer></blockquote>
+      <blockquote class="card quote"><p class="todo">TODO: real participant quote</p><footer>P3, <span class="todo">TODO: role</span></footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SKETCHES ============================== -->
+<section id="sketches">
+  <div class="wrap">
+    <p class="eyebrow">Sketches &amp; storyboards</p>
+    <h2>From paper to plan</h2>
+    <p class="intro">Early sketches explored how a student would search by dates and how a poster would describe their place. Storyboards walked through the two core scenarios: finding a summer room and posting one.</p>
+    <div class="grid g2">
+      <!-- TODO: put scans in site/assets/sketches/ and swap each placeholder for:
+           <figure><img src="assets/sketches/FILE.jpg" alt="DESCRIBE IT"><figcaption>CAPTION</figcaption></figure> -->
+      <figure><div class="todo box">TODO: sketch scan 1</div><figcaption>Sketch 1</figcaption></figure>
+      <figure><div class="todo box">TODO: sketch scan 2</div><figcaption>Sketch 2</figcaption></figure>
+      <figure><div class="todo box">TODO: storyboard 1 (finding a place)</div><figcaption>Storyboard: finding a summer room</figcaption></figure>
+      <figure><div class="todo box">TODO: storyboard 2 (posting a place)</div><figcaption>Storyboard: posting your room</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROTOTYPES ============================== -->
+<section id="prototypes">
+  <div class="wrap">
+    <p class="eyebrow">Parallel prototypes</p>
+    <h2>Two directions, side by side</h2>
+    <div class="grid g2">
+      <!-- TODO: name each prototype, add its image, and mark the one you chose with class="card chosen" and the blue badge -->
+      <div class="card chosen">
+        <div class="proto-head"><h3 class="todo" style="padding:4px 10px">TODO: Prototype A name</h3><span class="badge blue">Chosen</span></div>
+        <div class="todo box">TODO: Prototype A image</div>
+        <p class="todo" style="margin-top:14px">TODO: one sentence on what this prototype tried</p>
+      </div>
+      <div class="card">
+        <div class="proto-head"><h3 class="todo" style="padding:4px 10px">TODO: Prototype B name</h3><span class="badge grey">Not chosen</span></div>
+        <div class="todo box">TODO: Prototype B image</div>
+        <p class="todo" style="margin-top:14px">TODO: one sentence on what this prototype tried</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>What we chose and why</h3>
+      <!-- TODO: explain the choice, citing what testers did or said -->
+      <p class="todo">TODO: what you chose, what you carried over from the other prototype, and why (cite what testers did or said).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== DESIGN GOALS ============================== -->
+<section id="goals">
+  <div class="wrap">
+    <p class="eyebrow">Design goals</p>
+    <h2>What we aimed for, and where we fall short</h2>
+    <!-- TODO: check these four match the design goals your team wrote earlier in the quarter -->
+    <div class="stack">
+
+      <article class="card goal">
+        <div class="goal-title"><span class="num">1</span><h3>Trust: you're dealing with another Bruin</h3></div>
+        <div class="reflects">
+          <p class="label">How the system reflects it</p>
+          <ul>
+            <li>Only @ucla.edu and @g.ucla.edu emails can sign up, checked both in the app and in the database.</li>
+            <li>Students sign in with a one-time code sent to that inbox, so they have to own the address.</li>
+            <li>Anyone can report a listing, and moderators can hide it or suspend the account.</li>
+          </ul>
+        </div>
+        <div class="short">
+          <p class="label">Where it falls short</p>
+          <p>A UCLA email proves someone <em>was</em> a student, not that they still are or that they're allowed to sublet the room. A "landlord approved" label is self-reported, and we have no ratings or history to show whether a poster is reliable.</p>
+        </div>
+      </article>
+
+      <article class="card goal">
+        <div class="goal-title"><span class="num">2</span><h3>Fit first: show places that work for your dates</h3></div>
+        <div class="reflects">
+          <p class="label">How the system reflects it</p>
+          <ul>
+            <li>Search only shows listings available for your whole stay, with a week of slack for "flexible dates."</li>
+            <li>Filters for rent, room type, neighborhood and furnished live in the URL, so a search can be shared with a friend.</li>
+          </ul>
+        </div>
+        <div class="short">
+          <p class="label">Where it falls short</p>
+          <p>There's no map or commute time to campus, which testers care about when comparing Palms with Westwood. A stay that's only a few days off a listing's dates disappears instead of showing as a near match.</p>
+        </div>
+      </article>
+
+      <article class="card goal">
+        <div class="goal-title"><span class="num">3</span><h3>Posting should take minutes, not an evening</h3></div>
+        <div class="reflects">
+          <p class="label">How the system reflects it</p>
+          <ul>
+            <li>A five-part form with save-as-draft, so you can finish later.</li>
+            <li>Phone photos upload straight away and are shrunk for you.</li>
+            <li>Pause a listing once you're talking to someone, then reopen or close it from My Listings.</li>
+          </ul>
+        </div>
+        <div class="short">
+          <p class="label">Where it falls short</p>
+          <p>The form is still long on a phone, and the sublease permission step asks a question many students can't answer yet. Usability testing also showed "Mark unavailable" and "Close" are easy to confuse (see below).</p>
+        </div>
+      </article>
+
+      <article class="card goal">
+        <div class="goal-title"><span class="num">4</span><h3>Reach out without giving up your privacy</h3></div>
+        <div class="reflects">
+          <p class="label">How the system reflects it</p>
+          <ul>
+            <li>Messages are emailed to the poster without showing their address. They reply from their own email when they're ready.</li>
+            <li>Uploaded photos have location data stripped, and listings show a nearby street, not the exact address.</li>
+            <li>A starter-message button helps people who don't know what to write to a stranger.</li>
+          </ul>
+        </div>
+        <div class="short">
+          <p class="label">Where it falls short</p>
+          <p>Once the poster replies, the conversation moves to email, so it leaves the site and the poster's address is shared. An in-app chat would keep both sides private for longer.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FINAL SYSTEM + DEMO ============================== -->
+<section id="demo">
+  <div class="wrap">
+    <p class="eyebrow">Demo</p>
+    <h2>The core scenario in two minutes</h2>
+    <p class="intro">A student needs a private room for summer research, finds two places that fit their dates and budget, saves one, and messages the poster.</p>
+    <div class="video">
+      <!-- TODO: upload the video to YouTube (Unlisted is fine), then replace the div below with:
+           <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="subBruinLease demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
+      <div class="todo box">TODO: embed the 2-minute demo video</div>
+    </div>
+
+    <h3 style="margin-top:48px">The final system</h3>
+    <div class="grid g2">
+      <figure><img src="assets/screens/search.jpg" alt="Explore page filtered to a private room from June 20 to August 31, 2027, under $1,300, showing two matching listings" loading="lazy"><figcaption>Search filters for dates, rent and room type. Only places available for the whole stay are shown.</figcaption></figure>
+      <figure><img src="assets/screens/listing.jpg" alt="Listing page for a sunny private room on Landfair, with photos, details and a price card with a 'Log in to message' button" loading="lazy"><figcaption>A listing page: photos, stay details, house rules and a message button for verified students.</figcaption></figure>
+      <figure><img src="assets/screens/login.jpg" alt="Sign-in page asking for a UCLA email address" loading="lazy"><figcaption>Sign-in only accepts UCLA email addresses and sends a 6-digit code.</figcaption></figure>
+      <figure style="max-width:320px"><img src="assets/screens/mobile.jpg" alt="The Explore page on a phone" loading="lazy"><figcaption>The whole site works on a phone.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TESTING ============================== -->
+<section id="testing">
+  <div class="wrap">
+    <p class="eyebrow">Usability testing</p>
+    <h2>What we saw, and what we'd change next</h2>
+    <p class="intro">We ran two cognitive walkthroughs with UCLA students. One looked for a summer room under $1,300 and messaged the poster; the other posted their room and then took it down after finding a subletter.</p>
+
+    <!-- TODO: check each finding matches what your participants actually did in the recordings -->
+    <h3 style="margin-top:36px">Walkthrough 1: finding a place</h3>
+    <div class="stack">
+      <div class="card finding"><div class="n">1</div><div>
+        <p>The participant paused at the date filter, unsure whether to enter the dates they wanted to stay or the dates of a whole lease, and tried a few combinations before trusting the results.</p>
+        <p class="change"><b>Next:</b> relabel the filter "When do you need a place?" and make the "available for your whole stay" hint more prominent.</p>
+      </div></div>
+      <div class="card finding"><div class="n">2</div><div>
+        <p>Tapping the bookmark sent them to a sign-in page, and they briefly thought they'd clicked the wrong thing and lost their place.</p>
+        <p class="change"><b>Next:</b> say why on the sign-in page ("Sign in to save this listing") and show which listing they'll return to.</p>
+      </div></div>
+      <div class="card finding"><div class="n">3</div><div>
+        <p>Facing an empty message box, they didn't know what to write to a stranger until they noticed the sparkle button, which they hadn't recognized as a starter-message helper.</p>
+        <p class="change"><b>Next:</b> label the button "Write it for me" instead of using an icon on its own.</p>
+      </div></div>
+    </div>
+
+    <h3 style="margin-top:44px">Walkthrough 2: posting a room</h3>
+    <div class="stack">
+      <div class="card finding"><div class="n">1</div><div>
+        <p>On the sublease permission step, they hesitated between "allowed," "landlord approved" and "pending" because they didn't know whether their landlord had ever agreed to a sublet.</p>
+        <p class="change"><b>Next:</b> add a one-line explanation under each option and a link on how to ask your landlord.</p>
+      </div></div>
+      <div class="card finding"><div class="n">2</div><div>
+        <p>They only learned a photo was required when publishing failed, and had to stop and find a picture of their room.</p>
+        <p class="change"><b>Next:</b> say "at least one photo" at the start of the form, before people begin filling it in.</p>
+      </div></div>
+      <div class="card finding"><div class="n">3</div><div>
+        <p>In My Listings they hovered between "Mark unavailable" and "Close," worried that Close would delete the listing for good.</p>
+        <p class="change"><b>Next:</b> rename Close to "Close for good" and add a short line under each button: "Pause new messages; you can reopen it" versus "Ends the listing; it can't be reopened."</p>
+      </div></div>
+    </div>
+
+    <div class="card" style="margin-top:32px">
+      <h3>Did we expect these?</h3>
+      <p>We partly expected the My Listings confusion, since we'd debated the wording ourselves, but not how much the fear of losing a listing would slow people down. The date filter surprised us: it felt obvious after we built it, and it took watching someone new to show that "available from/to" can mean two different things.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>subBruinLease · CS 188 Human-Computer Interaction, UCLA, Fall 2026</span>
+    <a href="https://github.com/ucla-cs188-fall26/subbruinlease">Source on GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
