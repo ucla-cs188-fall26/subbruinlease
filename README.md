@@ -1,6 +1,14 @@
-# subBruinLease
+<p align="center">
+  <img src="./logo.png" alt="subBruinLease Logo" width="350">
+</p>
 
-Short-term housing, Bruin to Bruin. A place for UCLA students to post and find subleases for
+<h1 align="center">subBruinLease</h1>
+
+<p align="center">
+  Short-term housing, Bruin to Bruin.
+</p>
+
+A place for UCLA students to post and find subleases for
 summer, study abroad, internships, and other times they're away.
 
 ## Quick Start — CS 188 Final Project
